@@ -1,0 +1,280 @@
+/* Theme Styles - Dark and Light Mode */
+
+/* Dark Theme (Default) */
+.theme-dark {
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-tertiary: #334155;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-tertiary: #94a3b8;
+  --border-color: #334155;
+  --shadow-color: rgba(0, 0, 0, 0.3);
+}
+
+.theme-dark body {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  color: var(--text-primary);
+}
+
+.theme-dark .app-header {
+  background: rgba(15, 23, 42, 0.8);
+  border-bottom-color: var(--border-color);
+}
+
+.theme-dark .icon-btn {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.theme-dark .icon-btn:hover {
+  background: var(--bg-secondary);
+}
+
+.theme-dark .tab-nav {
+  border-bottom-color: var(--border-color);
+}
+
+.theme-dark .tab-btn {
+  color: var(--text-secondary);
+}
+
+.theme-dark .tab-btn.active {
+  color: #3b82f6;
+}
+
+.theme-dark .panel-section {
+  background: var(--bg-secondary);
+  border-color: var(--border-color);
+}
+
+.theme-dark .form-control {
+  background: var(--bg-tertiary);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.theme-dark .form-control:focus {
+  background: var(--bg-secondary);
+}
+
+.theme-dark .form-control::placeholder {
+  color: var(--text-tertiary);
+}
+
+.theme-dark .text-editor {
+  background: var(--bg-tertiary);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.theme-dark .drop-zone {
+  border-color: var(--border-color);
+  background: rgba(51, 65, 85, 0.3);
+}
+
+.theme-dark .file-info {
+  background: var(--bg-tertiary);
+}
+
+.theme-dark .btn-tool {
+  border-color: var(--border-color);
+  color: var(--text-secondary);
+}
+
+.theme-dark .btn-tool:hover:not(:disabled) {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.theme-dark .btn-secondary {
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.theme-dark .btn-secondary:hover {
+  background: var(--bg-tertiary);
+}
+
+.theme-dark .slider {
+  background: var(--bg-tertiary);
+}
+
+.theme-dark .cost-calculator {
+  background: var(--bg-tertiary);
+  border-color: var(--border-color);
+}
+
+.theme-dark .cost-row {
+  border-bottom-color: var(--border-color);
+}
+
+.theme-dark .progress-bar {
+  background: var(--bg-tertiary);
+}
+
+.theme-dark .audio-preview {
+  background: var(--bg-tertiary);
+  border-color: var(--border-color);
+}
+
+.theme-dark .stat-card {
+  background: var(--bg-tertiary);
+  border-color: var(--border-color);
+}
+
+.theme-dark .app-footer {
+  background: var(--bg-secondary);
+  border-top-color: var(--border-color);
+}
+
+.theme-dark .loading-screen {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Light Theme */
+.theme-light {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+  --bg-tertiary: #f1f5f9;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-tertiary: #64748b;
+  --border-color: #e2e8f0;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+.theme-light body {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  color: var(--text-primary);
+}
+
+.theme-light .app-header {
+  background: rgba(255, 255, 255, 0.8);
+  border-bottom-color: var(--border-color);
+}
+
+.theme-light .icon-btn {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.theme-light .icon-btn:hover {
+  background: var(--border-color);
+}
+
+.theme-light .tab-nav {
+  border-bottom-color: var(--border-color);
+}
+
+.theme-light .tab-btn {
+  color: var(--text-secondary);
+}
+
+.theme-light .tab-btn.active {
+  color: #3b82f6;
+}
+
+.theme-light .panel-section {
+  background: var(--bg-primary);
+  border-color: var(--border-color);
+  box-shadow: var(--shadow-md);
+}
+
+.theme-light .form-control {
+  background: var(--bg-secondary);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.theme-light .form-control:focus {
+  background: var(--bg-primary);
+}
+
+.theme-light .form-control::placeholder {
+  color: var(--text-tertiary);
+}
+
+.theme-light .text-editor {
+  background: var(--bg-secondary);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.theme-light .drop-zone {
+  border-color: var(--border-color);
+  background: var(--bg-secondary);
+}
+
+.theme-light .file-info {
+  background: var(--bg-tertiary);
+}
+
+.theme-light .btn-tool {
+  border-color: var(--border-color);
+  color: var(--text-secondary);
+}
+
+.theme-light .btn-tool:hover:not(:disabled) {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.theme-light .btn-secondary {
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.theme-light .btn-secondary:hover {
+  background: var(--bg-tertiary);
+}
+
+.theme-light .slider {
+  background: var(--border-color);
+}
+
+.theme-light .cost-calculator {
+  background: var(--bg-secondary);
+  border-color: var(--border-color);
+}
+
+.theme-light .cost-row {
+  border-bottom-color: var(--border-color);
+}
+
+.theme-light .progress-bar {
+  background: var(--border-color);
+}
+
+.theme-light .audio-preview {
+  background: var(--bg-secondary);
+  border-color: var(--border-color);
+}
+
+.theme-light .stat-card {
+  background: var(--bg-secondary);
+  border-color: var(--border-color);
+}
+
+.theme-light .app-footer {
+  background: var(--bg-primary);
+  border-top-color: var(--border-color);
+}
+
+.theme-light .loading-screen {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Theme Transition */
+body {
+  transition: background 0.3s, color 0.3s;
+}
+
+.panel-section,
+.form-control,
+.stat-card,
+.btn-tool {
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}

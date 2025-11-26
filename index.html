@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional Text-to-Speech application with advanced processing">
+    <title>Advanced Text-to-Speech Studio</title>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="./src/css/main.css">
+    <link rel="stylesheet" href="./src/css/themes.css">
+    <link rel="stylesheet" href="./src/css/components.css">
+    
+    <!-- Preload fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="theme-dark" data-loading="true">
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-spinner"></div>
+        <p>Loading Advanced TTS Studio...</p>
+    </div>
+
+    <!-- Main Application -->
+    <div id="app" class="app-container" style="display: none;">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="brand">
+                    <span class="brand-icon">🎙️</span>
+                    <h1>TTS Studio <span class="version">v2.0</span></h1>
+                </div>
+                
+                <div class="header-actions">
+                    <button id="themeToggle" class="icon-btn" title="Toggle Theme (Ctrl+D)" aria-label="Toggle dark/light theme">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                    <button id="settingsBtn" class="icon-btn" title="Settings" aria-label="Open settings">
+                        <span>⚙️</span>
+                    </button>
+                    <button id="helpBtn" class="icon-btn" title="Help & Tutorial" aria-label="Open help">
+                        <span>❓</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="app-main">
+            <!-- Tab Navigation -->
+            <nav class="tab-nav" role="tablist">
+                <button class="tab-btn active" data-tab="input" role="tab" aria-selected="true" aria-controls="input-panel">
+                    📝 Input
+                </button>
+                <button class="tab-btn" data-tab="voice" role="tab" aria-selected="false" aria-controls="voice-panel">
+                    🎤 Voice
+                </button>
+                <button class="tab-btn" data-tab="process" role="tab" aria-selected="false" aria-controls="process-panel">
+                    ⚡ Process
+                </button>
+                <button class="tab-btn" data-tab="export" role="tab" aria-selected="false" aria-controls="export-panel">
+                    💾 Export
+                </button>
+                <button class="tab-btn" data-tab="analytics" role="tab" aria-selected="false" aria-controls="analytics-panel">
+                    📊 Analytics
+                </button>
+            </nav>
+
+            <!-- Tab Panels -->
+            <div class="tab-content">
+                <!-- INPUT TAB -->
+                <div id="input-panel" class="tab-panel active" role="tabpanel">
+                    <div class="panel-section">
+                        <h2>Text Input & Processing</h2>
+                        
+                        <!-- API Provider Selection -->
+                        <div class="form-group">
+                            <label for="apiProvider">API Provider</label>
+                            <select id="apiProvider" class="form-control">
+                                <option value="google">Google Cloud TTS (4M free/month)</option>
+                                <option value="elevenlabs">ElevenLabs (Premium Quality)</option>
+                            </select>
+                        </div>
+
+                        <!-- API Key -->
+                        <div class="form-group">
+                            <label for="apiKey">
+                                <span id="apiKeyLabel">API Key</span>
+                                <a href="#" id="apiKeyHelp" class="help-link">Setup Guide</a>
+                            </label>
+                            <div class="input-group">
+                                <input type="password" id="apiKey" class="form-control" placeholder="Enter your API key...">
+                                <button id="toggleApiKey" class="btn-icon" title="Show/Hide">👁️</button>
+                                <button id="saveApiKey" class="btn-primary">Save</button>
+                            </div>
+                        </div>
+
+                        <!-- File Upload -->
+                        <div class="form-group" id="fileUploadGroup">
+                            <label>Upload Document</label>
+                            <div class="drop-zone" id="dropZone">
+                                <input type="file" id="fileInput" accept=".txt,.doc,.docx,.pdf" hidden>
+                                <div class="drop-zone-content">
+                                    <span class="drop-icon">📄</span>
+                                    <p class="drop-text">Drag & drop file or <button type="button" class="link-btn" onclick="fileInput.click()">browse</button></p>
+                                    <p class="drop-hint">Supports: TXT, DOC, DOCX, PDF (up to 350,000 chars)</p>
+                                </div>
+                            </div>
+                            <div id="fileInfo" class="file-info" style="display:none;">
+                                <span id="fileName"></span>
+                                <span id="fileSize"></span>
+                                <button id="clearFile" class="btn-sm">✕</button>
+                            </div>
+                        </div>
+
+                        <!-- Text Editor -->
+                        <div class="form-group">
+                            <div class="editor-header">
+                                <label>Text Content</label>
+                                <div class="editor-tools">
+                                    <button id="undoBtn" class="btn-tool" title="Undo (Ctrl+Z)" disabled>↶</button>
+                                    <button id="redoBtn" class="btn-tool" title="Redo (Ctrl+Y)" disabled>↷</button>
+                                    <button id="analyzeBtn" class="btn-tool" title="Analyze Text">🔍</button>
+                                    <button id="optimizeBtn" class="btn-tool" title="Auto-Optimize">✨</button>
+                                    <span id="charCounter" class="char-counter">0 / 350,000</span>
+                                </div>
+                            </div>
+                            <textarea 
+                                id="textInput" 
+                                class="text-editor" 
+                                placeholder="Enter or paste your text here..."
+                                maxlength="350000"
+                                rows="15"
+                                spellcheck="true"
+                            ></textarea>
+                        </div>
+
+                        <!-- Voice Selection (Quick Access) -->
+                        <div class="form-group">
+                            <label for="quickVoiceSelect">Voice Selection</label>
+                            <div class="input-group">
+                                <select id="quickVoiceSelect" class="form-control" disabled>
+                                    <option value="">Select a voice...</option>
+                                </select>
+                                <button id="quickPreviewBtn" class="btn-secondary" disabled>▶️ Preview</button>
+                            </div>
+                            <p class="form-hint">💡 Save your API key first to load available voices</p>
+                        </div>
+
+                        <!-- Text Analysis Results -->
+                        <div id="analysisResults" class="analysis-box" style="display:none;">
+                            <h3>Text Analysis</h3>
+                            <div id="analysisContent"></div>
+                        </div>
+
+                        <!-- Batch Processing Queue -->
+                        <div class="form-group" id="batchQueueGroup" style="display:none;">
+                            <label>Batch Processing Queue</label>
+                            <div id="batchQueue" class="batch-queue"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VOICE TAB -->
+                <div id="voice-panel" class="tab-panel" role="tabpanel" style="display:none;">
+                    <div class="panel-section">
+                        <h2>Voice Selection & Settings</h2>
+
+                        <!-- Voice Selection -->
+                        <div class="form-group">
+                            <label for="voiceSelect">Choose Voice</label>
+                            <div class="input-group">
+                                <select id="voiceSelect" class="form-control" disabled>
+                                    <option value="">Select a voice...</option>
+                                </select>
+                                <button id="previewVoiceBtn" class="btn-secondary" disabled>▶️ Preview</button>
+                                <button id="compareVoicesBtn" class="btn-secondary" disabled>🔄 Compare</button>
+                            </div>
+                        </div>
+
+                        <!-- Voice Details -->
+                        <div id="voiceDetails" class="voice-details" style="display:none;">
+                            <h3>Voice Information</h3>
+                            <div id="voiceDetailsContent"></div>
+                        </div>
+
+                        <!-- Voice Settings (ElevenLabs) -->
+                        <div id="voiceSettings" class="settings-grid" style="display:none;">
+                            <div class="form-group">
+                                <label>
+                                    Stability: <span id="stabilityValue">0.5</span>
+                                    <span class="help-icon" title="Lower values add more variability">ℹ️</span>
+                                </label>
+                                <input type="range" id="stability" min="0" max="1" step="0.1" value="0.5" class="slider">
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    Similarity Boost: <span id="similarityValue">0.5</span>
+                                    <span class="help-icon" title="Higher values make voice more similar to original">ℹ️</span>
+                                </label>
+                                <input type="range" id="similarity" min="0" max="1" step="0.1" value="0.5" class="slider">
+                            </div>
+                        </div>
+
+                        <!-- Pronunciation Dictionary -->
+                        <div class="form-group">
+                            <label>
+                                Pronunciation Dictionary
+                                <span class="help-icon" title="Add custom pronunciations for specific words">ℹ️</span>
+                            </label>
+                            <div class="pronunciation-dict">
+                                <div id="pronunciationList"></div>
+                                <button id="addPronunciationBtn" class="btn-secondary btn-block">+ Add Custom Pronunciation</button>
+                            </div>
+                        </div>
+
+                        <!-- Voice Favorites -->
+                        <div class="form-group">
+                            <label>Favorite Voices</label>
+                            <div id="favoriteVoices" class="favorites-list"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROCESS TAB -->
+                <div id="process-panel" class="tab-panel" role="tabpanel" style="display:none;">
+                    <div class="panel-section">
+                        <h2>Audio Processing & Generation</h2>
+
+                        <!-- Text Content Summary -->
+                        <div class="form-group">
+                            <label>Text Content</label>
+                            <div class="text-summary" id="textSummary">
+                                <p class="empty-state">No text entered yet. Go to Input tab to add text.</p>
+                            </div>
+                        </div>
+
+                        <!-- Cost Estimation -->
+                        <div class="cost-calculator">
+                            <h3>💰 Cost Estimation</h3>
+                            <div id="costEstimate" class="cost-details">
+                                <div class="cost-row">
+                                    <span>Characters:</span>
+                                    <span id="estCharacters">0</span>
+                                </div>
+                                <div class="cost-row">
+                                    <span>Estimated Cost:</span>
+                                    <span id="estCost" class="cost-amount">$0.00</span>
+                                </div>
+                                <div class="cost-row">
+                                    <span>Processing Time:</span>
+                                    <span id="estTime">~0s</span>
+                                </div>
+                                <div class="cost-row">
+                                    <span>API Calls:</span>
+                                    <span id="estCalls">0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Processing Options -->
+                        <div class="settings-grid">
+                            <div class="form-group">
+                                <label for="audioSpeed">Speed: <span id="speedValue">1.0x</span></label>
+                                <input type="range" id="audioSpeed" min="0.5" max="2.0" step="0.1" value="1.0" class="slider">
+                            </div>
+                            <div class="form-group">
+                                <label for="audioPitch">Pitch: <span id="pitchValue">0</span></label>
+                                <input type="range" id="audioPitch" min="-10" max="10" step="1" value="0" class="slider">
+                            </div>
+                        </div>
+
+                        <!-- Generate Button -->
+                        <button id="generateBtn" class="btn-primary btn-lg btn-block" disabled>
+                            🎵 Generate Speech (Ctrl+G)
+                        </button>
+
+                        <!-- Progress Bar -->
+                        <div id="progressContainer" class="progress-container" style="display:none;">
+                            <div class="progress-bar">
+                                <div id="progressFill" class="progress-fill"></div>
+                            </div>
+                            <p id="progressText" class="progress-text">Processing...</p>
+                        </div>
+
+                        <!-- Audio Preview -->
+                        <div id="audioPreview" class="audio-preview" style="display:none;">
+                            <h3>Generated Audio</h3>
+                            <audio id="audioPlayer" controls class="audio-player"></audio>
+                            <div class="audio-info">
+                                <span id="audioDuration"></span>
+                                <span id="audioSize"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EXPORT TAB -->
+                <div id="export-panel" class="tab-panel" role="tabpanel" style="display:none;">
+                    <div class="panel-section">
+                        <h2>Export & Download</h2>
+
+                        <!-- Export Options -->
+                        <div class="form-group">
+                            <label>Export Format</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="exportFormat" value="mp3" checked>
+                                    <span>MP3 (Recommended)</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="exportFormat" value="wav">
+                                    <span>WAV (Uncompressed)</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="exportFormat" value="ogg">
+                                    <span>OGG (Open Format)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Download Actions -->
+                        <div class="export-actions">
+                            <button id="downloadBtn" class="btn-primary btn-block" disabled>
+                                💾 Download Audio
+                            </button>
+                            <button id="saveProjectBtn" class="btn-secondary btn-block">
+                                📁 Save Project
+                            </button>
+                            <button id="loadProjectBtn" class="btn-secondary btn-block">
+                                📂 Load Project
+                            </button>
+                        </div>
+
+                        <!-- Audio Merger -->
+                        <div class="form-group">
+                            <label>Merge Audio Files</label>
+                            <div class="audio-merger-section">
+                                <p class="form-hint">Select multiple audio files to merge them into one file</p>
+                                <input type="file" id="audioFilesInput" accept="audio/*" multiple hidden>
+                                <button id="selectAudioFilesBtn" class="btn-secondary btn-block">
+                                    📁 Select Audio Files to Merge
+                                </button>
+                                <div id="selectedAudioFiles" class="selected-files-list"></div>
+                                <button id="mergeAudioBtn" class="btn-primary btn-block" style="display:none;">
+                                    🔗 Merge Selected Files
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Project Templates -->
+                        <div class="form-group">
+                            <label>Project Templates</label>
+                            <div id="templatesList" class="templates-list">
+                                <p class="empty-state">No saved templates yet</p>
+                            </div>
+                            <button id="saveTemplateBtn" class="btn-secondary btn-block">
+                                ⭐ Save as Template
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ANALYTICS TAB -->
+                <div id="analytics-panel" class="tab-panel" role="tabpanel" style="display:none;">
+                    <div class="panel-section">
+                        <h2>Usage Analytics</h2>
+
+                        <!-- Stats Overview -->
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <span class="stat-icon">📝</span>
+                                <div class="stat-content">
+                                    <p class="stat-label">Total Characters</p>
+                                    <p class="stat-value" id="statTotalChars">0</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-icon">💰</span>
+                                <div class="stat-content">
+                                    <p class="stat-label">Total Cost</p>
+                                    <p class="stat-value" id="statTotalCost">$0.00</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-icon">🎵</span>
+                                <div class="stat-content">
+                                    <p class="stat-label">Generations</p>
+                                    <p class="stat-value" id="statGenerations">0</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-icon">⭐</span>
+                                <div class="stat-content">
+                                    <p class="stat-label">Favorite Voice</p>
+                                    <p class="stat-value" id="statFavoriteVoice">-</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Usage History -->
+                        <div class="form-group">
+                            <label>Recent Activity</label>
+                            <div id="usageHistory" class="usage-history">
+                                <p class="empty-state">No activity yet</p>
+                            </div>
+                        </div>
+
+                        <!-- Reset Button -->
+                        <button id="resetAnalyticsBtn" class="btn-secondary">
+                            🔄 Reset Analytics
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="footer-content">
+                <p>TTS Studio v2.0 | Built with ❤️ using ElevenLabs & Google Cloud</p>
+                <p class="footer-links">
+                    <a href="#" id="privacyLink">Privacy</a> | 
+                    <a href="#" id="termsLink">Terms</a> | 
+                    <a href="#" id="supportLink">Support</a>
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container" role="status" aria-live="polite"></div>
+
+    <!-- Modal Container -->
+    <div id="modalContainer"></div>
+
+    <!-- Main Application Script -->
+    <script type="module" src="./src/js/app.js"></script>
+</body>
+</html>
